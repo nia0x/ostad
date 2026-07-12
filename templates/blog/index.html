@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}اخبار{% endblock %}
+
+{% block content %}
+
+<div class="news-grid">
+
+{% for post in latest_posts %}
+
+<div class="card">
+<h3>{{ post.title }}</h3>
+<li><a href="{% url 'blog:about' %}">درباره ما</a></li>
+</div>
+
+{% empty %}
+
+<p>هنوز خبری منتشر نشده است.</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

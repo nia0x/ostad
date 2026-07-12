@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}NewsSite{% endblock %}</title>
+
+
+<link rel="stylesheet" href="{% static 'css/news.css' %}">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    .hero-image-section {
+        position: relative;
+        height: 100vh; /* تمام ارتفاع صفحه را بگیرد */
+        width: 100%;
+        /* مسیر عکس را اینجا درست وارد کنید */
+        /* فرض می‌کنیم عکس در static/videos/news-hero1.jpg است */
+        background-image: url('/static/videos/news-hero1.jpg'); /* مسیر دستی */
+        background-size: cover; /* عکس کل صفحه را بپوشاند */
+        background-position: center; /* عکس در مرکز قرار گیرد */
+        background-repeat: no-repeat; /* تکرار عکس نباشد */
+
+        /* برای وسط چین کردن محتوا */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        overflow: hidden; /* اگر چیزی از مرزها بیرون زد، نمایش داده نشود */
+    }
+
+    .hero-image-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0; /* برای RTL */
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45); /* لایه تیره برای خوانایی بهتر متن */
+        z-index: 1; /* زیر محتوای اصلی */
+        pointer-events: none; /* اجازه کلیک روی این لایه را ندهد */
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2; /* روی لایه ::before قرار بگیرد */
+        color: #fff;
+        max-width: 800px;
+        padding: 20px;
+        /* برای زیباتر شدن پس‌زمینه محتوا */
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: fadeUp 1.5s ease-out forwards; /* انیمیشن */
+        opacity: 0; /* اولش نامرئی باشد */
+    }
+
+    .hero-content h1 {
+        font-size: 3.8em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        line-height: 1.2;
+    }
+
+    .hero-content p {
+        font-size: 1.4em;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        opacity: 0.9;
+    }
+
+    .news-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 15px 35px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        color: #fff;
+        background: linear-gradient(135deg, #00c6a9, #009dff);
+        transition: all .3s ease;
+        box-shadow: 0 8px 25px rgba(0, 150, 255, 0.35);
+        border: none;
+        cursor: pointer;
+        z-index: 3;
+        position: relative;
+    }
+
+    .news-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 150, 255, 0.45);
+        background: linear-gradient(135deg, #00e0c0, #00b7ff);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* بقیه استایل‌های General که در news.css یا main.css نیستند را اینجا اضافه کنید */
+    /* مثلاً استایل‌های مربوط به .center-content اگر عمومی هستند */
+    .center-content {
+        max-width: 1200px; /* یا هر عرض دیگری */
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .search-box{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    margin:0 15px;
+    border:1px solid #ddd;
+    }
+
+    .search-box input{
+    border:none;
+    outline:none;
+    padding:8px 14px;
+    font-size:14px;
+    width:180px;
+    }
+
+    .search-box button{
+    border:none;
+    background:#009dff;
+    color:#fff;
+    padding:8px 12px;
+    cursor:pointer;
+    transition:.3s;
+    }
+
+    .search-box button:hover{
+    background:#007ad1;
+    }
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <a href="/" class="logo">
+            <i class="fa-solid fa-newspaper"></i>
+            NewsSite
+        </a>
+    </div>
+
+    <nav class="nav-links center-content">
+        <a href="{% url 'blog:index-blog' %}">خانه</a>
+        <a href="{% url 'blog:category-list' %}">دسته‌بندی‌ها</a>
+        <a href="#">پربازدید</a>
+    </nav>
+    
+
+
+    <form action="{% url 'blog:search' %}" method="get" class="search-box">
+        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="جستجوی خبر..." required>
+        <button type="submit">
+            <i class="fa fa-search"></i>
+        </button>
+    </form>
+
+
+
+
+
+    <div class="nav-right">
+        {% if request.user.is_authenticated %}
+        <div class="user-menu">
+            <div class="user-info">
+                <i class="fa-solid fa-user-circle"></i>
+                <span>{{ request.user.username }}</span>
+                <i class="fa-solid fa-chevron-down small"></i>
+            </div>
+            <div class="dropdown" id="dropdownMenu">
+                <a href="#">پروفایل</a>
+                <a href="{% url 'logout' %}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    خروج
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <a href="{% url 'login' %}" class="btn-login">ورود</a>
+        <a href="{% url 'signup' %}" class="btn-signup">ثبت نام</a>
+        {% endif %}
+    </div>
+</header>
+
+
+<section class="hero-image-section">
+    <div class="hero-content center-content">
+        <h1>جدیدترین اخبار</h1>
+        <p>به‌روزترین خبرها را اینجا دنبال کنید</p>
+        <a href="{% url 'blog:news-list' %}" class="news-btn">مشاهده اخبار</a>
+    </div>
+</section>
+
+
+<!-- NEWS LIST SECTION -->
+{% if 'blog:news-list' in request.resolver_match.url_name %}
+<section class="news-page">
+    <div class="container">
+        <h1 class="page-title">آخرین اخبار</h1>
+        <div class="news-grid">
+            {% for post in posts %}
+            <article class="news-card">
+                {% if post.image %}
+                <div class="news-image">
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                </div>
+                {% endif %}
+                <div class="news-content">
+                    <span class="news-category">{{ post.category }}</span>
+                    <h2 class="news-title">
+                        <a href="{% url 'blog:post-detail' post.slug %}">{{ post.title }}</a>
+                    </h2>
+                    <p class="news-excerpt">{{ post.description|truncatechars:100 }}</p>
+                    <div class="news-meta">
+                        <span>{{ post.created_at|date:"Y/m/d" }}</span>
+                        <span>{{ post.author.username }}</span>
+                    </div>
+                    <a href="{% url 'blog:post-detail' post.slug %}" class="read-more">ادامه مطلب</a>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-news">هنوز خبری منتشر نشده است.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- ✅ FOOTER -->
+<footer class="footer">
+    <div class="footer-content center-content">
+
+        <div class="footer-section about">
+            <h3>درباره NewsSite</h3>
+            <p>
+                ما تلاش می‌کنیم تا آخرین و دقیق‌ترین اخبار را از سراسر جهان در اختیار شما قرار دهیم.
+            </p>
+        </div>
+
+        <div class="footer-section links">
+            <h3>لینک‌های مفید</h3>
+            <ul>
+                <li><a href="{% url 'blog:about' %}">درباره ما</a></li>
+                <li><a href="{% url 'blog:contact' %}">تماس با ما</a></li>
+                <li><a href="{% url 'blog:terms' %}">قوانین و مقررات</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section social">
+            <h3>ما را دنبال کنید</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom center-content">
+        <p>© 2026 NewsSite - کلیه حقوق محفوظ است.</p>
+    </div>
+</footer>
+
+
+<script>
+function toggleUserMenu() {
+    const dropdown = document.getElementById("dropdownMenu");
+    if (dropdown) dropdown.classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+    if(!e.target.closest(".user-menu")){
+        const dropdown = document.getElementById("dropdownMenu");
+        if(dropdown) dropdown.classList.remove("show");
+    }
+});
+
+const userInfo = document.querySelector(".user-info");
+if(userInfo){
+    userInfo.addEventListener("click", toggleUserMenu);
+}
+</script>
+
+</body>
+</html>

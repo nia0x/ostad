@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-box">
+
+        <h2 class="auth-title">ورود به حساب</h2>
+        <p class="auth-subtitle">خوش برگشتی 👋</p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="username" placeholder="نام کاربری" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="رمز عبور" required>
+                <span class="toggle-password" onclick="togglePassword()">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+
+            <button type="submit" class="btn-primary">ورود</button>
+        </form>
+
+        {% if messages %}
+            <div class="auth-messages">
+                {% for message in messages %}
+                    <p class="error-text">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <p class="auth-link">
+            حساب نداری؟
+            <a href="{% url 'signup' %}">ثبت نام</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    password.type = password.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

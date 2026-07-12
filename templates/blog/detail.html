@@ -1,0 +1,159 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+
+<article class="post-detail">
+
+    <header class="post-header">
+
+        <h1 class="post-title">{{ post.title }}</h1>
+
+        <div class="post-meta">
+
+            {% if post.category %}
+            <span class="post-category">
+                <a href="{% url 'blog:category-detail' post.category.slug %}">
+                    {{ post.category.name }}
+                </a>
+            </span>
+            {% endif %}
+
+            {% if post.author %}
+            <span class="post-author">
+                نویسنده: {{ post.author }}
+            </span>
+            {% endif %}
+
+            <span class="post-date">
+                {{ post.created_at|date:"Y / m / d - H:i" }}
+            </span>
+
+            <span class="post-views">
+                👁 {{ post.views_count }} بازدید
+            </span>
+
+        </div>
+
+    </header>
+
+
+    {% if post.image %}
+    <figure class="post-image">
+        <img 
+            src="{{ post.image.url }}" 
+            alt="{{ post.title }}"
+            loading="lazy">
+    </figure>
+    {% endif %}
+
+
+    <div class="post-content">
+        {{ post.description|safe }}
+    </div>
+
+
+    <footer class="post-footer">
+
+        <div class="post-reactions">
+
+            <span class="reaction-count">
+                👍 {{ like_count }}
+            </span>
+
+            <span class="reaction-count">
+                👎 {{ dislike_count }}
+            </span>
+
+        </div>
+
+
+        <div class="reaction-buttons">
+
+            <form method="post" action="{% url 'blog:react-post' post.pk 'like' %}">
+                {% csrf_token %}
+                <button type="submit"
+                    class="btn like-btn {% if user_reaction and user_reaction.reaction_type == 'like' %}active{% endif %}">
+                    
+                    {% if user_reaction and user_reaction.reaction_type == 'like' %}
+                        👍
+                    {% else %}
+                        👍
+                    {% endif %}
+
+                </button>
+            </form>
+
+
+            <form method="post" action="{% url 'blog:react-post' post.pk 'dislike' %}">
+                {% csrf_token %}
+                <button type="submit"
+                    class="btn dislike-btn {% if user_reaction and user_reaction.reaction_type == 'dislike' %}active{% endif %}">
+
+                    {% if user_reaction and user_reaction.reaction_type == 'dislike' %}
+                        👎
+                    {% else %}
+                        👎
+                    {% endif %}
+
+                </button>
+            </form>
+
+        </div>
+
+    </footer>
+
+</article>
+
+
+
+{% if related_posts %}
+
+<section class="related-posts">
+
+    <h3 class="related-title">
+        خبرهای مرتبط
+    </h3>
+
+    <div class="related-grid">
+
+        {% for item in related_posts %}
+        <article class="related-card">
+
+            {% if item.image %}
+            <div class="related-image">
+                <a href="{% url 'blog:post-detail' item.slug %}">
+                    <img 
+                        src="{{ item.image.url }}" 
+                        alt="{{ item.title }}"
+                        loading="lazy">
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="related-content">
+
+                <h4 class="related-post-title">
+                    <a href="{% url 'blog:post-detail' item.slug %}">
+                        {{ item.title }}
+                    </a>
+                </h4>
+
+                <span class="related-date">
+                    {{ item.created_at|date:"Y / m / d" }}
+                </span>
+
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

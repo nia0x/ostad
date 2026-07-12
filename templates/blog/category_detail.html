@@ -1,0 +1,174 @@
+{% extends "base2.html" %}
+
+{% block title %}
+اخبار {{ category.name }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+/* هدر دسته */
+.category-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.category-header h1{
+    font-size:2.2rem;
+    font-weight:700;
+    color:#ffffff;
+}
+
+/* گرید */
+.posts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* لینک کارت */
+.post-card-link{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+/* کارت شیشه‌ای */
+.post-card{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    border-radius:16px;
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+    transition:all .35s ease;
+
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.post-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+/* تصویر */
+.post-image{
+    width:100%;
+    height:200px;
+    overflow:hidden;
+}
+
+.post-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+}
+
+.post-card:hover img{
+    transform:scale(1.08);
+}
+
+/* محتوا */
+.post-content{
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex-grow:1;
+}
+
+.post-title{
+    font-size:1.2rem;
+    font-weight:700;
+    line-height:1.6;
+    color:#ffffff;
+}
+
+.post-desc{
+    color:#f1f1f1;
+    font-size:.95rem;
+    line-height:1.8;
+}
+
+.post-meta{
+    font-size:.85rem;
+    color:#e0e0e0;
+    margin-top:auto;
+}
+
+/* وقتی خبری نیست */
+.empty-box{
+    text-align:center;
+    padding:45px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:14px;
+    color:#ffffff;
+}
+
+</style>
+
+
+<div class="category-header">
+    <h1>اخبار {{ category.name }}</h1>
+</div>
+
+
+<div class="posts-grid">
+
+{% for post in posts %}
+
+<a href="{% url 'blog:post-detail' post.slug %}" class="post-card-link">
+
+<article class="post-card">
+
+    {% if post.image %}
+    <div class="post-image">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+    </div>
+    {% endif %}
+
+    <div class="post-content">
+
+        <h2 class="post-title">
+            {{ post.title }}
+        </h2>
+
+        <p class="post-desc">
+            {{ post.description|truncatewords:35 }}
+        </p>
+
+        <div class="post-meta">
+            {{ post.created_at|date:"Y/m/d" }}
+        </div>
+
+    </div>
+
+</article>
+
+</a>
+
+{% empty %}
+
+<div class="empty-box">
+هنوز خبری در این دسته منتشر نشده است.
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

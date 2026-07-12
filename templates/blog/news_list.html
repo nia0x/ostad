@@ -1,0 +1,91 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}مرکز اخبار{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'css/news.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="news-section">
+    <div class="container">
+
+        <header class="section-header">
+            <h1 class="section-title">مرکز اخبار</h1>
+            <p class="section-subtitle">آخرین مقالات و اخبار منتشر شده</p>
+        </header>
+
+        <div class="news-grid">
+
+            {% for post in posts %}
+            <article class="news-card">
+
+                {% if post.image %}
+                <figure class="news-image">
+                    <a href="{% url 'blog:post-detail' post.slug %}">
+                        <img 
+                            src="{{ post.image.url }}" 
+                            alt="{{ post.title }}" 
+                            loading="lazy">
+                    </a>
+                </figure>
+                {% endif %}
+
+                <div class="news-body">
+
+                    <h2 class="news-title">
+                        <a href="{% url 'blog:post-detail' post.slug %}">
+                            {{ post.title }}
+                        </a>
+                    </h2>
+
+                    <p class="news-desc">
+                        {{ post.description|striptags|truncatechars:140 }}
+                    </p>
+
+                    <div class="news-meta">
+
+                        <span class="news-date">
+                            {{ post.created_at|date:"Y / m / d" }}
+                        </span>
+
+                        {% if post.category %}
+                        <span class="news-category">
+                            <a href="{% url 'blog:category-detail' post.category.slug %}">
+                                {{ post.category.name }}
+                            </a>
+                        </span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="news-footer">
+                        <a href="{% url 'blog:post-detail' post.slug %}" class="news-btn">
+                            ادامه مطلب
+                        </a>
+                    </div>
+
+                </div>
+
+            </article>
+            {% empty %}
+
+            <div class="no-post">
+                <p>هنوز خبری منتشر نشده است.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

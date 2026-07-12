@@ -1,0 +1,85 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}
+نتایج جستجو
+{% endblock %}
+
+{% block content %}
+
+<section class="news-section">
+    <div class="container">
+
+        <header class="section-header">
+            <h1 class="section-title">نتایج جستجو</h1>
+
+            {% if query %}
+                <p class="section-subtitle">
+                    نتیجه جستجو برای:
+                    <strong>{{ query }}</strong>
+                </p>
+            {% endif %}
+        </header>
+
+        {% if results %}
+
+            <div class="news-grid">
+
+                {% for post in results %}
+
+                    <article class="news-card">
+
+                        {% if post.image %}
+                            <div class="news-image">
+                                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="news-body">
+
+                            <h2>
+                                <a href="{% url 'blog:post-detail' post.slug %}">
+                                    {{ post.title }}
+                                </a>
+                            </h2>
+
+                            <p>
+                                {{ post.description|truncatewords:25 }}
+                            </p>
+
+                            <div class="news-meta">
+                                <span>
+                                    <i class="fa fa-folder"></i>
+                                    {{ post.category.name }}
+                                </span>
+
+                                <span>
+                                    <i class="fa fa-eye"></i>
+                                    {{ post.views_count }}
+                                </span>
+                            </div>
+
+                            <a href="{% url 'blog:post-detail' post.slug %}" class="news-btn">
+                                ادامه مطلب
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="section-subtitle">
+                هیچ خبری با این عبارت پیدا نشد.
+            </p>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

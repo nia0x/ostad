@@ -1,0 +1,295 @@
+
+
+.post-detail{
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 40px;
+
+    background: rgba(255,255,255,0.25);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+
+    font-family: "Vazirmatn", sans-serif;
+    line-height: 1.9;
+
+    color:#fff;
+}
+
+
+
+.post-header{
+    margin-bottom: 30px;
+}
+
+.post-title{
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color:#fff;
+}
+
+.post-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    font-size:14px;
+    color:#eaeaea;
+}
+
+.post-category a{
+    background:rgba(255,255,255,0.15);
+    padding:4px 10px;
+    border-radius:6px;
+    text-decoration:none;
+    color:#fff;
+    transition:0.3s;
+}
+
+.post-category a:hover{
+    background:rgba(255,255,255,0.3);
+    color:#fff;
+}
+
+
+
+.post-image{
+    margin:25px 0;
+}
+
+.post-image img{
+    width:100%;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+
+
+.post-content{
+    font-size:18px;
+    color:#ffffff;
+}
+
+.post-content p{
+    margin-bottom:20px;
+}
+
+.post-content h2{
+    margin-top:35px;
+    margin-bottom:15px;
+    color:#ffffff;
+}
+
+.post-content img{
+    max-width:100%;
+    border-radius:10px;
+    margin:20px 0;
+}
+
+
+
+.post-footer{
+    margin-top:40px;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,0.25);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+
+
+.post-reactions{
+    font-size:15px;
+    color:#fff;
+}
+
+.reaction-count{
+    margin-right:15px;
+}
+
+.reaction-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    border:none;
+    padding:8px 16px;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.like-btn{
+    background:#e7f5ff;
+    color:#1c7ed6;
+}
+
+.like-btn:hover{
+    background:#d0ebff;
+}
+
+.like-btn.active{
+    background:#1c7ed6;
+    color:white;
+}
+
+.dislike-btn{
+    background:#ffe3e3;
+    color:#e03131;
+}
+
+.dislike-btn:hover{
+    background:#ffc9c9;
+}
+
+.dislike-btn.active{
+    background:#e03131;
+    color:white;
+}
+
+
+
+.related-posts{
+    max-width:1100px;
+    margin:60px auto;
+}
+
+.related-title{
+    margin-bottom:25px;
+    font-size:22px;
+    color:#fff;
+}
+
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.related-card{
+    background:rgba(255,255,255,0.15);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.related-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.3);
+}
+
+.related-image img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.related-content{
+    padding:15px;
+}
+
+.related-post-title{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.related-post-title a{
+    text-decoration:none;
+    color:#fff;
+}
+
+.related-post-title a:hover{
+    color:#4dabff;
+}
+
+.related-date{
+    font-size:13px;
+    color:#ddd;
+}
+
+
+
+@media (max-width:768px){
+
+.post-detail{
+    padding:25px;
+    margin:30px 15px;
+}
+
+.post-title{
+    font-size:26px;
+}
+
+.post-content{
+    font-size:16px;
+}
+
+.post-footer{
+    flex-direction:column;
+    gap:15px;
+    align-items:flex-start;
+}
+
+}
+
+
+
+.post-author,
+.post-date,
+.post-views{
+    color:#eaeaea;
+}
+
+
+
+.categories-section{
+    max-width:1100px;
+    margin:60px auto;
+}
+
+.categories-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:40px;
+    color:#fff;
+}
+
+.categories-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.category-card{
+    text-decoration:none;
+}
+
+.category-card-body{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.category-card-body:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.category-name{
+    font-size:20px;
+    color:#fff;
+}

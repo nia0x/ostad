@@ -1,0 +1,459 @@
+
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+    direction: rtl;
+    padding-top: 70px !important;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px; 
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    right: 0;
+    z-index: 1001; 
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px); 
+    color: #fff;
+    box-sizing: border-box;
+    height: 70px; 
+}
+
+.nav-left {
+    flex-shrink: 0; 
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+}
+
+.logo i {
+    color: #00c6ff;
+}
+
+.nav-links {
+    display: flex;
+    margin: 0 20px; 
+    flex-grow: 1; 
+    justify-content: center; 
+}
+
+.nav-links a {
+    margin: 0 15px; 
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color .3s ease; 
+    position: relative; 
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: auto;
+    right: 50%;
+    transform: translateX(50%); 
+    width: 0; 
+    height: 2px;
+    background: #00c6ff; 
+    transition: width .3s ease; 
+}
+
+.nav-links a:hover {
+    color: #00c6ff;
+}
+
+.nav-links a:hover::after {
+    width: 100%; 
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+
+.btn-login, .btn-signup {
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 10px; 
+    font-size: 14px;
+    font-weight: 500;
+    transition: all .3s ease;
+}
+
+.btn-login {
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+.btn-login:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #00c6ff;
+    color: #00c6ff;
+}
+
+.btn-signup {
+    background: #00c6a9;
+    color: #fff;
+    border: 1px solid #00c6a9;
+}
+
+.btn-signup:hover {
+    background: #00a88f;
+    border-color: #00a88f;
+    transform: translateY(-2px); 
+}
+
+.user-menu {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+}
+
+.user-info i.fa-user-circle {
+    font-size: 22px;
+}
+
+.user-info span {
+    font-weight: 500;
+}
+
+.user-info i.fa-chevron-down {
+    font-size: 12px;
+}
+
+.dropdown {
+    position: absolute;
+    top: 55px; 
+    left: auto; 
+    right: 0; 
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: none; 
+    flex-direction: column;
+    min-width: 180px;
+    overflow: hidden;
+    z-index: 1001; 
+}
+
+.dropdown a {
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    transition: all .3s ease;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+    color: #00c6ff;
+}
+
+.dropdown a i {
+    margin-left: 0;
+    margin-right: 10px;
+    color: #00c6ff;
+}
+
+.show {
+    display: flex;
+}
+
+
+.hero-image-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+.hero-image-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: auto; 
+    right: 0; 
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45); 
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+.hero-content {
+    position: relative; 
+    z-index: 2; 
+    color: #fff;
+    max-width: 800px; 
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeUp 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+.hero-content h1 {
+    font-size: 3.8em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+    opacity: 0.9;
+}
+
+.news-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 50px; 
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #00c6a9, #009dff); 
+    transition: all .3s ease;
+    box-shadow: 0 8px 25px rgba(0, 150, 255, 0.35);
+    border: none; 
+    cursor: pointer;
+    z-index: 3; 
+    position: relative; 
+}
+
+.news-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 150, 255, 0.45);
+    background: linear-gradient(135deg, #00e0c0, #00b7ff); 
+}
+
+
+.content-section {
+    background: #fff;
+    padding: 100px 10%; 
+    position: relative;
+    z-index: 5; 
+}
+
+.footer {
+    background: #000; 
+    color: #ecf0f1; 
+    padding: 60px 5%;
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    margin-bottom: 30px;
+    max-width: 1200px;
+    margin: 0 auto; 
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px; 
+    text-align: right; 
+}
+
+.footer-section h3 {
+    color: #00c6ff; 
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    border-bottom: 2px solid #00c6ff; 
+    padding-bottom: 5px;
+    display: inline-block; 
+}
+
+.footer-section p {
+    color: #bdc3c7; 
+    line-height: 1.8; 
+}
+
+.footer-section ul {
+    list-style: none; 
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-section ul a {
+    color: #ecf0f1;
+    text-decoration: none; 
+    transition: color .3s ease;
+    font-size: 15px;
+}
+
+.footer-section ul a:hover {
+    color: #00c6ff; 
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px; 
+    font-size: 1.6rem; 
+    margin-top: 10px;
+}
+
+.social-icons a {
+    color: #ecf0f1;
+    transition: color .3s ease;
+}
+
+.social-icons a:hover {
+    color: #00c6ff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.5); 
+    margin-top: 0;
+    border-top: 1px solid #222;
+    color: #aaa;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 20px; 
+    }
+    .logo {
+        font-size: 22px;
+    }
+    .nav-links a {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+    .hero-content h1 {
+        font-size: 3em;
+    }
+    .hero-content p {
+        font-size: 1.2em;
+    }
+    .news-btn {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+    .content-section {
+        padding: 80px 5%; 
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap; 
+        justify-content: center;
+        padding: 10px 15px; 
+        height: auto; 
+    }
+    .nav-left {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .nav-links {
+        order: 3; 
+        width: 100%;
+        justify-content: center;
+        margin: 10px 0 0 0;
+    }
+    .nav-right {
+        order: 2; 
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+    }
+    .user-menu, .btn-login, .btn-signup {
+        margin: 5px 0; 
+    }
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+    .hero-content p {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+    }
+    .news-btn {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+    .footer-content {
+        flex-direction: column; 
+        text-align: center;
+        align-items: center;
+    }
+    .footer-section {
+        min-width: unset; 
+        width: 100%;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}
